@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>QUEST Entry Test 2026</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Inter:wght@300;400;500;600&display=swap');
+
+  :root {
+    --bg: #0a0a1a;
+    --card: #0f0f2a;
+    --card2: #12122e;
+    --border: rgba(120,80,255,0.18);
+    --physics: linear-gradient(135deg,#6a11cb,#2575fc);
+    --chemistry: linear-gradient(135deg,#11998e,#38ef7d);
+    --biology: linear-gradient(135deg,#fc466b,#3f5efb);
+    --english: linear-gradient(135deg,#f7971e,#ffd200);
+    --glow-p: #7c3aed;
+    --glow-c: #11998e;
+    --glow-b: #fc466b;
+    --glow-e: #f7971e;
+    --text: #e8e8ff;
+    --muted: #7878a8;
+    --correct: #22c55e;
+    --wrong: #ef4444;
+    --radius: 16px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ── ANIMATED BG ── */
+  body::before {
+    content: '';
+    position: fixed; inset: 0; z-index: 0;
+    background:
+      radial-gradient(ellipse 60% 40% at 10% 20%, rgba(108,40,255,0.18) 0%, transparent 60%),
+      radial-gradient(ellipse 50% 35% at 90% 80%, rgba(252,70,107,0.14) 0%, transparent 60%),
+      radial-gradient(ellipse 40% 30% at 50% 50%, rgba(17,153,142,0.10) 0%, transparent 60%);
+    pointer-events: none;
+  }
+
+  /* ── COVER ── */
+  #cover {
+    position: relative; z-index: 1;
+    min-height: 100vh;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center; padding: 2rem;
+  }
+
+  .cover-badge {
+    display: inline-block;
+    background: linear-gradient(90deg,#7c3aed,#2575fc,#11998e,#fc466b);
+    background-size: 300% 100%;
+    animation: gradShift 4s linear infinite;
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-family: 'Orbitron', monospace;
+    font-size: clamp(0.65rem, 2vw, 0.85rem);
+    letter-spacing: 0.3em; font-weight: 700;
+    text-transform: uppercase; margin-bottom: 1.5rem;
+  }
+
+  @keyframes gradShift {
+    0%{background-position:0% 50%}
+    100%{background-position:300% 50%}
+  }
+
+  .cover-title {
+    font-family: 'Orbitron', monospace;
+    font-size: clamp(2rem, 8vw, 4.5rem);
+    font-weight: 900; line-height: 1.05;
+    background: linear-gradient(135deg, #fff 0%, #b084ff 40%, #60c6ff 70%, #fff 100%);
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 0.5rem;
+    filter: drop-shadow(0 0 40px rgba(130,80,255,0.5));
+  }
+
+  .cover-sub {
+    font-size: clamp(0.9rem, 2.5vw, 1.15rem);
+    color: var(--muted); margin-bottom: 2.5rem; font-weight: 300;
+  }
+
+  .subject-pills {
+    display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: center;
+    margin-bottom: 2.5rem;
+  }
+
+  .pill {
+    padding: 0.45rem 1.1rem; border-radius: 99px;
+    font-size: 0.78rem; font-weight: 600; letter-spacing: 0.05em;
+    border: 1.5px solid transparent; cursor: default;
+    position: relative; overflow: hidden;
+  }
+  .pill::before {
+    content:''; position:absolute; inset:0; opacity:0.12;
+    background: inherit;
+  }
+  .pill-p { background: var(--physics); color:#d8bfff; border-color:#7c3aed44; }
+  .pill-c { background: var(--chemistry); color:#b8fff0; border-color:#11998e44; }
+  .pill-b { background: var(--biology); color:#ffc8d4; border-color:#fc466b44; }
+  .pill-e { background: var(--english); color:#fff3c0; border-color:#f7971e44; }
+
+  .info-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(120px,1fr));
+    gap: 1rem; max-width: 520px; width: 100%; margin-bottom: 2.5rem;
+  }
+
+  .info-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--border);
+    border-radius: 12px; padding: 1rem 0.75rem; text-align: center;
+  }
+  .info-card .val {
+    font-family: 'Orbitron', monospace; font-size: 1.5rem; font-weight: 700;
+    background: linear-gradient(135deg,#b084ff,#60c6ff);
+    -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent;
+  }
+  .info-card .lbl { font-size: 0.72rem; color: var(--muted); margin-top: 0.25rem; }
+
+  .start-btn {
+    padding: 1rem 3rem; border: none; border-radius: 99px; cursor: pointer;
+    font-family: 'Orbitron', monospace; font-size: 1rem; font-weight: 700;
+    letter-spacing: 0.1em; color: #fff;
+    background: linear-gradient(135deg,#7c3aed,#2575fc,#11998e);
+    background-size: 200% 100%;
+    animation: gradShift 3s linear infinite;
+    box-shadow: 0 0 30px rgba(124,58,237,0.5), 0 0 60px rgba(37,117,252,0.2);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .start-btn:hover {
+    transform: translateY(-3px) scale(1.04);
+    box-shadow: 0 0 50px rgba(124,58,237,0.7), 0 0 80px rgba(37,117,252,0.3);
+  }
+
+  /* ── EXAM WRAPPER ── */
+  #exam { display: none; position: relative; z-index: 1; padding: 1.5rem 1rem 4rem; }
+
+  /* ── STICKY HEADER ── */
+  .exam-header {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(10,10,26,0.92); backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+    padding: 0.75rem 1.5rem;
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 0.5rem; margin-bottom: 2rem;
+  }
+
+  .exam-title-sm {
+    font-family: 'Orbitron', monospace; font-size: 0.85rem;
+    font-weight: 700; letter-spacing: 0.1em; color: #b084ff;
+  }
+
+  .progress-wrap { display: flex; align-items: center; gap: 0.75rem; flex: 1; max-width: 320px; }
+  .progress-bar-bg {
+    flex: 1; height: 6px; border-radius: 99px;
+    background: rgba(255,255,255,0.08);
+  }
+  .progress-bar-fill {
+    height: 100%; border-radius: 99px;
+    background: linear-gradient(90deg,#7c3aed,#2575fc,#11998e,#fc466b);
+    background-size: 300% 100%;
+    animation: gradShift 3s linear infinite;
+    transition: width 0.4s ease;
+  }
+  .progress-txt { font-size: 0.78rem; color: var(--muted); white-space: nowrap; }
+
+  /* ── SUBJECT SECTION ── */
+  .subject-section { margin-bottom: 3.5rem; }
+
+  .subject-header {
+    display: flex; align-items: center; gap: 1rem;
+    padding: 1.2rem 1.5rem; border-radius: var(--radius) var(--radius) 0 0;
+    margin-bottom: 0;
+    position: relative; overflow: hidden;
+  }
+  .subject-header::after {
+    content:''; position:absolute; inset:0;
+    background: rgba(0,0,0,0.35); pointer-events:none;
+  }
+  .sh-physics { background: var(--physics); }
+  .sh-chemistry { background: var(--chemistry); }
+  .sh-biology { background: var(--biology); }
+  .sh-english { background: var(--english); }
+
+  .sh-icon { font-size: 1.8rem; position: relative; z-index: 1; }
+  .sh-info { position: relative; z-index: 1; }
+  .sh-name {
+    font-family: 'Orbitron', monospace; font-size: 1.1rem;
+    font-weight: 900; color: #fff; letter-spacing: 0.05em;
+  }
+  .sh-count { font-size: 0.75rem; color: rgba(255,255,255,0.7); margin-top: 0.1rem; }
+
+  /* ── QUESTION CARD ── */
+  .q-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-top: none;
+    padding: 1.25rem 1.5rem;
+    transition: background 0.2s;
+  }
+  .q-card:last-child { border-radius: 0 0 var(--radius) var(--radius); }
+  .q-card + .q-card { border-top: 1px solid var(--border); }
+
+  .q-num {
+    display: inline-block;
+    font-family: 'Orbitron', monospace; font-size: 0.65rem; font-weight: 700;
+    padding: 0.2rem 0.6rem; border-radius: 6px; margin-bottom: 0.6rem;
+    letter-spacing: 0.08em;
+  }
+  .qn-physics { background: rgba(124,58,237,0.2); color: #b084ff; }
+  .qn-chemistry { background: rgba(17,153,142,0.2); color: #38ef7d; }
+  .qn-biology { background: rgba(252,70,107,0.2); color: #ff8fa8; }
+  .qn-english { background: rgba(247,151,30,0.2); color: #ffd200; }
+
+  .q-text {
+    font-size: 0.95rem; font-weight: 500; line-height: 1.6;
+    margin-bottom: 1rem; color: #d8d8f8;
+  }
+
+  .options { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+  @media(max-width:500px){ .options{ grid-template-columns:1fr; } }
+
+  .opt-label {
+    display: flex; align-items: center; gap: 0.6rem;
+    padding: 0.6rem 0.9rem; border-radius: 10px; cursor: pointer;
+    border: 1.5px solid rgba(255,255,255,0.07);
+    background: rgba(255,255,255,0.03);
+    transition: all 0.18s; font-size: 0.88rem;
+    user-select: none;
+  }
+  .opt-label:hover { border-color: rgba(120,80,255,0.4); background: rgba(120,80,255,0.08); }
+  .opt-label input[type=radio] { display: none; }
+  .opt-dot {
+    width: 16px; height: 16px; border-radius: 50%; flex-shrink: 0;
+    border: 1.5px solid var(--muted);
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.15s;
+  }
+  .opt-label:has(input:checked) .opt-dot {
+    border-color: #7c3aed;
+    background: #7c3aed;
+    box-shadow: 0 0 8px rgba(124,58,237,0.7);
+  }
+  .opt-label:has(input:checked) {
+    border-color: rgba(124,58,237,0.5);
+    background: rgba(124,58,237,0.1);
+  }
+  .opt-dot-inner { width: 6px; height: 6px; border-radius: 50%; background:#fff; opacity:0; transition:opacity 0.15s; }
+  .opt-label:has(input:checked) .opt-dot-inner { opacity:1; }
+
+  /* ── RESULT STATES ── */
+  .opt-correct .opt-label {
+    border-color: var(--correct) !important;
+    background: rgba(34,197,94,0.12) !important;
+  }
+  .opt-wrong .opt-label {
+    border-color: var(--wrong) !important;
+    background: rgba(239,68,68,0.12) !important;
+  }
+  .q-explanation {
+    margin-top: 0.8rem; padding: 0.7rem 1rem;
+    border-radius: 8px; font-size: 0.82rem; line-height: 1.6;
+    border-left: 3px solid;
+    display: none;
+  }
+  .exp-correct { background: rgba(34,197,94,0.08); border-color: var(--correct); color: #86efac; }
+  .exp-wrong { background: rgba(239,68,68,0.08); border-color: var(--wrong); color: #fca5a5; }
+
+  /* ── SUBMIT SECTION ── */
+  .submit-section {
+    text-align: center; padding: 2rem 1rem;
+    max-width: 600px; margin: 0 auto;
+  }
+  .submit-btn {
+    padding: 1rem 3.5rem; border: none; border-radius: 99px; cursor: pointer;
+    font-family: 'Orbitron', monospace; font-size: 1rem; font-weight: 700;
+    letter-spacing: 0.1em; color: #fff;
+    background: linear-gradient(135deg,#fc466b,#7c3aed,#2575fc);
+    background-size: 200% 100%; animation: gradShift 3s linear infinite;
+    box-shadow: 0 0 30px rgba(252,70,107,0.4);
+    transition: transform 0.2s;
+  }
+  .submit-btn:hover { transform: scale(1.05); }
+
+  /* ── RESULT PANEL ── */
+  #result { display: none; position: relative; z-index: 1; padding: 2rem 1rem 4rem; }
+
+  .result-hero {
+    text-align: center; padding: 3rem 1rem 2rem;
+  }
+  .result-score-ring {
+    width: 160px; height: 160px; border-radius: 50%; margin: 0 auto 1.5rem;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    background: conic-gradient(var(--fill-color, #7c3aed) var(--pct,0%), rgba(255,255,255,0.06) 0%);
+    position: relative;
+  }
+  .result-score-ring::before {
+    content:''; position:absolute; inset:12px; border-radius:50%;
+    background: var(--bg);
+  }
+  .result-score-inner { position:relative; z-index:1; text-align:center; }
+  .result-big {
+    font-family:'Orbitron',monospace; font-size:2.2rem; font-weight:900;
+    background: linear-gradient(135deg,#b084ff,#60c6ff);
+    -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent;
+  }
+  .result-total { font-size:0.75rem; color:var(--muted); }
+
+  .result-title {
+    font-family:'Orbitron',monospace; font-size:clamp(1.2rem,4vw,2rem);
+    font-weight:900; margin-bottom:0.5rem;
+  }
+  .result-msg { color:var(--muted); font-size:0.9rem; margin-bottom:2rem; }
+
+  .subj-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(200px,1fr));
+    gap: 1rem; max-width: 700px; margin: 0 auto 2.5rem;
+  }
+  .subj-card {
+    border-radius: var(--radius); padding: 1.25rem;
+    position: relative; overflow: hidden;
+  }
+  .subj-card::before {
+    content:''; position:absolute; inset:0; opacity:0.12;
+  }
+  .sc-physics { background: rgba(124,58,237,0.15); border: 1px solid rgba(124,58,237,0.3); }
+  .sc-chemistry { background: rgba(17,153,142,0.15); border: 1px solid rgba(17,153,142,0.3); }
+  .sc-biology { background: rgba(252,70,107,0.15); border: 1px solid rgba(252,70,107,0.3); }
+  .sc-english { background: rgba(247,151,30,0.15); border: 1px solid rgba(247,151,30,0.3); }
+
+  .sc-subj { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.4rem; }
+  .sc-score { font-family:'Orbitron',monospace; font-size:1.6rem; font-weight:900; }
+  .sp-physics .sc-score, .sc-physics .sc-score { color:#b084ff; }
+  .sc-chemistry .sc-score { color:#38ef7d; }
+  .sc-biology .sc-score { color:#ff8fa8; }
+  .sc-english .sc-score { color:#ffd200; }
+
+  .sc-bar-bg { height:4px; border-radius:99px; background:rgba(255,255,255,0.08); margin-top:0.7rem; }
+  .sc-bar { height:100%; border-radius:99px; transition:width 1s ease; }
+  .bar-physics { background: var(--physics); }
+  .bar-chemistry { background: var(--chemistry); }
+  .bar-biology { background: var(--biology); }
+  .bar-english { background: var(--english); }
+
+  .retry-btn {
+    padding: 0.85rem 2.5rem; border: none; border-radius: 99px; cursor: pointer;
+    font-family: 'Orbitron', monospace; font-size: 0.9rem; font-weight: 700;
+    letter-spacing: 0.08em; color: #fff;
+    background: linear-gradient(135deg,#7c3aed,#2575fc);
+    box-shadow: 0 0 20px rgba(124,58,237,0.4);
+    transition: transform 0.2s;
+  }
+  .retry-btn:hover { transform: scale(1.04); }
+
+  .grade-badge {
+    display: inline-block; padding: 0.3rem 1.2rem; border-radius: 99px;
+    font-family:'Orbitron',monospace; font-size:0.8rem; font-weight:700;
+    margin-bottom:1rem;
+  }
+
+  .max-wrap { max-width: 860px; margin: 0 auto; }
+
+  /* floating particles */
+  .particle {
+    position: fixed; border-radius: 50%; pointer-events: none;
+    opacity: 0.4; animation: float linear infinite;
+  }
+  @keyframes float {
+    0% { transform: translateY(100vh) rotate(0deg); opacity:0; }
+    10% { opacity:0.4; }
+    90% { opacity:0.4; }
+    100% { transform: translateY(-20vh) rotate(720deg); opacity:0; }
+  }
+</style>
+</head>
+<body>
+
+<!-- PARTICLES -->
+<script>
+  const colors = ['#7c3aed','#2575fc','#11998e','#fc466b','#ffd200'];
+  for(let i=0;i<18;i++){
+    const p = document.createElement('div');
+    p.className='particle';
+    const s = Math.random()*6+3;
+    p.style.cssText=`width:${s}px;height:${s}px;left:${Math.random()*100}vw;background:${colors[Math.floor(Math.random()*colors.length)]};animation-duration:${Math.random()*15+10}s;animation-delay:${Math.random()*10}s;`;
+    document.body.appendChild(p);
+  }
+</script>
+
+<!-- COVER -->
+<div id="cover">
+  <div class="cover-badge">Quaid-e-Awam University of Engineering</div>
+  <div class="cover-title">QUEST<br>2026</div>
+  <div class="cover-sub">Entry Test Simulation — 100 Questions · 4 Subjects</div>
+  <div class="subject-pills">
+    <span class="pill pill-p">⚛ Physics</span>
+    <span class="pill pill-c">🧪 Chemistry</span>
+    <span class="pill pill-b">🧬 Biology</span>
+    <span class="pill pill-e">📖 English</span>
+  </div>
+  <div class="info-grid">
+    <div class="info-card"><div class="val">100</div><div class="lbl">Total MCQs</div></div>
+    <div class="info-card"><div class="val">25</div><div class="lbl">Per Subject</div></div>
+    <div class="info-card"><div class="val">4</div><div class="lbl">Subjects</div></div>
+    <div class="info-card"><div class="val">90<span style="font-size:0.8rem">min</span></div><div class="lbl">Time Limit</div></div>
+  </div>
+  <button class="start-btn" onclick="startExam()">▶ START EXAM</button>
+</div>
+
+<!-- EXAM -->
+<div id="exam">
+  <div class="exam-header">
+    <div class="exam-title-sm">QUEST 2026</div>
+    <div class="progress-wrap">
+      <div class="progress-bar-bg"><div class="progress-bar-fill" id="progBar" style="width:0%"></div></div>
+      <div class="progress-txt" id="progTxt">0 / 100</div>
+    </div>
+    <div style="font-size:0.78rem;color:var(--muted)" id="timerDisplay">⏱ 90:00</div>
+  </div>
+  <div class="max-wrap" id="questionsContainer"></div>
+  <div class="submit-section">
+    <button class="submit-btn" onclick="submitExam()">✔ SUBMIT EXAM</button>
+  </div>
+</div>
+
+<!-- RESULT -->
+<div id="result">
+  <div class="max-wrap">
+    <div class="result-hero">
+      <div class="result-score-ring" id="scoreRing">
+        <div class="result-score-inner">
+          <div class="result-big" id="scoreBig">0</div>
+          <div class="result-total">out of 100</div>
+        </div>
+      </div>
+      <div class="grade-badge" id="gradeBadge"></div>
+      <div class="result-title" id="resultTitle"></div>
+      <div class="result-msg" id="resultMsg"></div>
+      <div class="subj-grid" id="subjGrid"></div>
+      <button class="retry-btn" onclick="retryExam()">↺ RETRY TEST</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const questions = [
+  // ── PHYSICS (1-25) ──
+  {s:'physics', q:'The SI unit of velocity is:', o:['m/s²','m/s','km/h','N'], a:1},
+  {s:'physics', q:'The dimension of acceleration is:', o:['LT⁻¹','LT⁻²','MLT⁻²','L²T⁻¹'], a:1},
+  {s:'physics', q:'Newton\'s First Law of Motion is also known as the Law of:', o:['Acceleration','Gravitation','Inertia','Action-Reaction'], a:2},
+  {s:'physics', q:'Which of the following is a base (fundamental) quantity?', o:['Force','Velocity','Length','Area'], a:2},
+  {s:'physics', q:'A body of mass 4 kg moving at 3 m/s has kinetic energy:', o:['12 J','36 J','18 J','6 J'], a:2},
+  {s:'physics', q:'The SI unit of force is:', o:['Joule','Watt','Newton','Pascal'], a:2},
+  {s:'physics', q:'The dimension of force (F = ma) is:', o:['MLT⁻¹','LT⁻²','MLT⁻²','ML²T⁻²'], a:2},
+  {s:'physics', q:'According to Newton\'s Third Law, action and reaction forces act on:', o:['The same object','Different objects','Only fluids','Massless bodies'], a:1},
+  {s:'physics', q:'The unit of electrical resistivity is:', o:['Ohm','Ohm/meter','Ohm·meter','Ampere·meter'], a:2},
+  {s:'physics', q:'Distance is a _____ quantity while displacement is a _____ quantity:', o:['Vector, Scalar','Scalar, Vector','Scalar, Scalar','Vector, Vector'], a:1},
+  {s:'physics', q:'A car covers 200 m in 20 seconds. Its speed is:', o:['4000 m/s','100 m/s','10 m/s','0.1 m/s'], a:2},
+  {s:'physics', q:'The SI unit of work and energy is:', o:['Watt','Newton','Joule','Pascal'], a:2},
+  {s:'physics', q:'Which of the following is a derived quantity?', o:['Mass','Temperature','Velocity','Time'], a:2},
+  {s:'physics', q:'Power is defined as:', o:['Force × displacement','Work done per unit time','Mass × acceleration','Energy × time'], a:1},
+  {s:'physics', q:'The formula for kinetic energy is:', o:['mgh','mv²','½mv²','Fs'], a:2},
+  {s:'physics', q:'Which law of motion defines inertia?', o:['Third Law','Second Law','First Law','Law of Gravitation'], a:2},
+  {s:'physics', q:'The SI unit of power is:', o:['Joule','Newton','Watt','Pascal'], a:2},
+  {s:'physics', q:'Velocity is the rate of change of:', o:['Speed','Displacement','Distance','Acceleration'], a:1},
+  {s:'physics', q:'1 Newton is equal to:', o:['1 kg·m/s','1 kg·m/s²','1 kg·m²/s','1 g·cm/s²'], a:1},
+  {s:'physics', q:'The dimension of velocity is:', o:['MLT⁻¹','LT⁻¹','LT⁻²','L²T⁻¹'], a:1},
+  {s:'physics', q:'A 2 kg object is accelerated at 5 m/s². The applied force is:', o:['2.5 N','7 N','10 N','3 N'], a:2},
+  {s:'physics', q:'Which quantity has no direction?', o:['Velocity','Acceleration','Displacement','Speed'], a:3},
+  {s:'physics', q:'The SI unit of pressure is:', o:['Newton','Joule','Pascal','Watt'], a:2},
+  {s:'physics', q:'Work done is zero when force and displacement are:', o:['Parallel','Anti-parallel','Perpendicular','Equal'], a:2},
+  {s:'physics', q:'The number of base SI units is:', o:['5','6','7','8'], a:2},
+
+  // ── CHEMISTRY (26-50) ──
+  {s:'chemistry', q:'The chemical formula of bleaching powder is:', o:['CaCl₂','Ca(OH)₂','CaOCl₂','CaCO₃'], a:2},
+  {s:'chemistry', q:'When acid reacts with a base, it produces:', o:['Oxide + Water','Salt + Gas','Salt + Water','Base + Acid'], a:2},
+  {s:'chemistry', q:'The atomic number of an element equals the number of:', o:['Neutrons','Protons','Electrons + Neutrons','Mass units'], a:1},
+  {s:'chemistry', q:'The shape of water molecule (H₂O) is:', o:['Linear','Trigonal planar','Tetrahedral','Bent (V-shaped)'], a:3},
+  {s:'chemistry', q:'CaCO₃ is the chemical formula of:', o:['Calcium chloride','Calcium fluoride','Calcium carbonate','Calcium oxide'], a:2},
+  {s:'chemistry', q:'Number of neutrons = ?', o:['Atomic number','Mass number − Atomic number','Atomic number + Mass number','Mass number only'], a:1},
+  {s:'chemistry', q:'Boyle\'s Law states that at constant temperature, volume is _____ proportional to pressure:', o:['Directly','Inversely','Equally','Exponentially'], a:1},
+  {s:'chemistry', q:'Which of the following is used as a fertilizer?', o:['NaCl','CaOCl₂','Urea (CH₄N₂O)','CaCO₃'], a:2},
+  {s:'chemistry', q:'CaF₂ is the formula of:', o:['Calcium carbonate','Calcium fluoride','Calcium chloride','Calcium oxide'], a:1},
+  {s:'chemistry', q:'The pH of a neutral solution is:', o:['0','7','14','1'], a:1},
+  {s:'chemistry', q:'Which of the following is a strong acid?', o:['Acetic acid','Carbonic acid','Hydrochloric acid','Citric acid'], a:2},
+  {s:'chemistry', q:'Charles\'s Law relates volume to:', o:['Pressure','Moles','Temperature','Density'], a:2},
+  {s:'chemistry', q:'The process of losing electrons is called:', o:['Reduction','Oxidation','Hydrolysis','Ionization'], a:1},
+  {s:'chemistry', q:'An element with atomic number 6 is:', o:['Oxygen','Nitrogen','Carbon','Boron'], a:2},
+  {s:'chemistry', q:'Detergents work by:', o:['Dissolving grease in water','Emulsifying oils','Oxidizing dirt','Reducing surface tension and emulsifying'], a:3},
+  {s:'chemistry', q:'The valency of oxygen is:', o:['1','2','3','4'], a:1},
+  {s:'chemistry', q:'Which type of bond is formed by sharing of electron pairs?', o:['Ionic bond','Covalent bond','Metallic bond','Hydrogen bond'], a:1},
+  {s:'chemistry', q:'Linear hybridization involves which type?', o:['sp³','sp²','sp','dsp²'], a:2},
+  {s:'chemistry', q:'Density of a substance is defined as:', o:['Volume/Mass','Mass/Volume','Mass × Volume','Weight/Area'], a:1},
+  {s:'chemistry', q:'Which gas is produced when zinc reacts with dilute H₂SO₄?', o:['O₂','CO₂','H₂','SO₂'], a:2},
+  {s:'chemistry', q:'The lightest element in the periodic table is:', o:['Helium','Oxygen','Hydrogen','Lithium'], a:2},
+  {s:'chemistry', q:'NaOH is commonly known as:', o:['Baking soda','Caustic soda','Washing soda','Common salt'], a:1},
+  {s:'chemistry', q:'In photosynthesis, the gas released is:', o:['CO₂','H₂','O₂','N₂'], a:2},
+  {s:'chemistry', q:'An atom becomes a cation by:', o:['Gaining protons','Losing electrons','Gaining electrons','Losing protons'], a:1},
+  {s:'chemistry', q:'The fertilizer industry primarily uses which gas?', o:['Oxygen','Nitrogen','Carbon dioxide','Hydrogen'], a:1},
+
+  // ── BIOLOGY (51-75) ──
+  {s:'biology', q:'Which organelle is called the "powerhouse of the cell"?', o:['Nucleus','Ribosome','Mitochondria','Golgi apparatus'], a:2},
+  {s:'biology', q:'Prokaryotic cells differ from eukaryotic cells because they lack:', o:['Cell wall','Cytoplasm','Membrane-bound nucleus','Ribosomes'], a:2},
+  {s:'biology', q:'Insulin is secreted by which gland?', o:['Thyroid','Adrenal','Pituitary','Pancreas'], a:3},
+  {s:'biology', q:'Mitosis produces _____ daughter cells that are genetically _____:', o:['4, different','2, identical','4, identical','2, different'], a:1},
+  {s:'biology', q:'Which blood group is the universal donor?', o:['A','B','AB','O'], a:3},
+  {s:'biology', q:'The function of ribosomes is:', o:['Energy production','Protein synthesis','Lipid storage','Cell division'], a:1},
+  {s:'biology', q:'Vitamin D deficiency causes:', o:['Scurvy','Rickets','Night blindness','Beriberi'], a:1},
+  {s:'biology', q:'Which part of the cell controls all its activities?', o:['Mitochondria','Vacuole','Nucleus','Ribosome'], a:2},
+  {s:'biology', q:'DNA stands for:', o:['Deoxyribonucleic acid','Diribonucleic acid','Deoxyribonitric acid','Dinitroribose acid'], a:0},
+  {s:'biology', q:'Photosynthesis occurs in which organelle?', o:['Mitochondria','Nucleus','Chloroplast','Ribosome'], a:2},
+  {s:'biology', q:'The basic unit of life is:', o:['Tissue','Organ','Cell','Organelle'], a:2},
+  {s:'biology', q:'Meiosis produces how many daughter cells?', o:['2','4','8','1'], a:1},
+  {s:'biology', q:'Which blood group is the universal receiver?', o:['O','A','B','AB'], a:3},
+  {s:'biology', q:'The human digestive system begins at the:', o:['Stomach','Esophagus','Mouth','Small intestine'], a:2},
+  {s:'biology', q:'Which hormone regulates blood sugar level?', o:['Adrenaline','Thyroxine','Insulin','Estrogen'], a:2},
+  {s:'biology', q:'Mendel\'s Law of Segregation states that:', o:['Traits blend together','Alleles separate during gamete formation','Two traits are inherited together','Genes are on chromosomes'], a:1},
+  {s:'biology', q:'Which vitamin deficiency causes night blindness?', o:['Vitamin B','Vitamin C','Vitamin A','Vitamin K'], a:2},
+  {s:'biology', q:'The process by which plants make food using sunlight is:', o:['Respiration','Digestion','Photosynthesis','Fermentation'], a:2},
+  {s:'biology', q:'RNA differs from DNA because RNA contains:', o:['Thymine','Uracil','Adenine','Guanine'], a:1},
+  {s:'biology', q:'Oxygen is transported in blood by:', o:['White blood cells','Platelets','Plasma','Red blood cells (hemoglobin)'], a:3},
+  {s:'biology', q:'Which organ filters blood and produces urine?', o:['Liver','Heart','Kidney','Lungs'], a:2},
+  {s:'biology', q:'The outermost layer of a plant cell is the:', o:['Cell membrane','Cell wall','Cytoplasm','Nucleus'], a:1},
+  {s:'biology', q:'Meiosis occurs in:', o:['Liver cells','Skin cells','Reproductive cells (gonads)','Nerve cells'], a:2},
+  {s:'biology', q:'Which gland is known as the "master gland"?', o:['Thyroid','Adrenal','Pancreas','Pituitary'], a:3},
+  {s:'biology', q:'Aerobic respiration produces:', o:['Only ATP','Only CO₂','ATP + CO₂ + H₂O','Lactic acid only'], a:2},
+
+  // ── ENGLISH (76-100) ──
+  {s:'english', q:'Choose the correct synonym of "huge":', o:['Tiny','Enormous','Narrow','Hollow'], a:1},
+  {s:'english', q:'Choose the correct antonym of "bold":', o:['Brave','Strong','Timid','Loud'], a:2},
+  {s:'english', q:'Fill in the blank: "The book is _____ the table."', o:['in','at','on','under'], a:2},
+  {s:'english', q:'Identify the correct passive voice of "She writes a letter":', o:['A letter is written by her','A letter was written by her','A letter will be written by her','A letter has been written by her'], a:0},
+  {s:'english', q:'Which sentence has correct subject-verb agreement?', o:['The dogs runs fast','The dog run fast','The dogs run fast','The dog are fast'], a:2},
+  {s:'english', q:'Choose the synonym of "happy":', o:['Sad','Angry','Joyful','Tired'], a:2},
+  {s:'english', q:'Choose the correct synonym of "rough":', o:['Smooth','Coarse','Gentle','Soft'], a:1},
+  {s:'english', q:'"She _____ to school every day." (Simple Present)', o:['go','goes','went','gone'], a:1},
+  {s:'english', q:'Choose the antonym of "impiety":', o:['Wickedness','Devotion','Hatred','Cruelty'], a:1},
+  {s:'english', q:'Which word is a preposition in: "He sat beside the window"?', o:['sat','He','beside','window'], a:2},
+  {s:'english', q:'Choose the synonym of "operate":', o:['Stop','Function','Ignore','Break'], a:1},
+  {s:'english', q:'Identify the part of speech of "quickly" in: "She ran quickly":', o:['Adjective','Noun','Verb','Adverb'], a:3},
+  {s:'english', q:'"They _____ playing football now." (Present Continuous)', o:['is','are','was','were'], a:1},
+  {s:'english', q:'The passive voice of "He bought a car" is:', o:['A car is bought by him','A car was bought by him','A car has been bought by him','A car will be bought by him'], a:1},
+  {s:'english', q:'Choose the synonym of "sweet":', o:['Bitter','Salty','Pleasant','Sour'], a:2},
+  {s:'english', q:'Fill in the blank: "We arrived _____ Monday morning."', o:['in','at','on','by'], a:2},
+  {s:'english', q:'Which of the following is a noun?', o:['Run','Beautiful','Happiness','Quickly'], a:2},
+  {s:'english', q:'Choose the antonym of "ancient":', o:['Old','Modern','Antique','Historical'], a:1},
+  {s:'english', q:'"I _____ my homework before dinner." (Simple Past)', o:['finish','finishes','finished','finishing'], a:2},
+  {s:'english', q:'Fill in the blank: "She is good _____ mathematics."', o:['in','at','on','for'], a:1},
+  {s:'english', q:'Identify the correct sentence:', o:['She don\'t like tea','She doesn\'t likes tea','She doesn\'t like tea','She not like tea'], a:2},
+  {s:'english', q:'Choose the synonym of "huge" from: big, enormous, tiny, thin:', o:['big','thin','tiny','enormous'], a:3},
+  {s:'english', q:'"The children _____ playing in the garden." (Passive — not possible, so choose the correct tense form):\n"The children played in the garden" → Past Tense means:', o:['Action in future','Action in past','Action in present','Ongoing action'], a:1},
+  {s:'english', q:'Which preposition fits: "He is interested _____ music"?', o:['on','at','in','for'], a:2},
+  {s:'english', q:'Choose the correct form: "Neither the boys nor the girl _____ present."', o:['are','were','is','be'], a:2},
+];
+
+const subjectConfig = {
+  physics:   { label:'Physics',   icon:'⚛️', cls:'physics',   hdrCls:'sh-physics' },
+  chemistry: { label:'Chemistry', icon:'🧪', cls:'chemistry', hdrCls:'sh-chemistry' },
+  biology:   { label:'Biology',   icon:'🧬', cls:'biology',   hdrCls:'sh-biology' },
+  english:   { label:'English',   icon:'📖', cls:'english',   hdrCls:'sh-english' },
+};
+
+let timerInterval;
+
+function startExam() {
+  document.getElementById('cover').style.display = 'none';
+  document.getElementById('exam').style.display = 'block';
+  buildQuestions();
+  startTimer(90 * 60);
+  window.scrollTo(0,0);
+}
+
+function buildQuestions() {
+  const container = document.getElementById('questionsContainer');
+  const bySubject = {};
+  questions.forEach((q,i) => { if(!bySubject[q.s]) bySubject[q.s]=[]; bySubject[q.s].push({...q,idx:i}); });
+
+  ['physics','chemistry','biology','english'].forEach(subj => {
+    const cfg = subjectConfig[subj];
+    const qs = bySubject[subj];
+
+    const sec = document.createElement('div');
+    sec.className = 'subject-section';
+
+    const hdr = document.createElement('div');
+    hdr.className = `subject-header ${cfg.hdrCls}`;
+    hdr.innerHTML = `<div class="sh-icon">${cfg.icon}</div><div class="sh-info"><div class="sh-name">${cfg.label}</div><div class="sh-count">${qs.length} Questions</div></div>`;
+    sec.appendChild(hdr);
+
+    qs.forEach((q, qi) => {
+      const card = document.createElement('div');
+      card.className = 'q-card';
+      card.id = `qcard-${q.idx}`;
+
+      const qNum = document.createElement('div');
+      qNum.className = `q-num qn-${subj}`;
+      qNum.textContent = `Q${q.idx + 1} · ${cfg.label}`;
+      card.appendChild(qNum);
+
+      const qText = document.createElement('div');
+      qText.className = 'q-text';
+      qText.textContent = q.q;
+      card.appendChild(qText);
+
+      const opts = document.createElement('div');
+      opts.className = 'options';
+      const letters = ['A','B','C','D'];
+      q.o.forEach((opt, oi) => {
+        const lbl = document.createElement('label');
+        lbl.className = 'opt-label';
+        lbl.id = `opt-${q.idx}-${oi}`;
+        lbl.innerHTML = `<input type="radio" name="q${q.idx}" value="${oi}"><div class="opt-dot"><div class="opt-dot-inner"></div></div><span>${letters[oi]}. ${opt}</span>`;
+        lbl.querySelector('input').addEventListener('change', () => updateProgress());
+        opts.appendChild(lbl);
+      });
+      card.appendChild(opts);
+
+      const exp = document.createElement('div');
+      exp.className = 'q-explanation';
+      exp.id = `exp-${q.idx}`;
+      card.appendChild(exp);
+
+      sec.appendChild(card);
+    });
+
+    container.appendChild(sec);
+  });
+}
+
+function updateProgress() {
+  let answered = 0;
+  questions.forEach((q,i) => {
+    if(document.querySelector(`input[name="q${i}"]:checked`)) answered++;
+  });
+  document.getElementById('progBar').style.width = (answered/questions.length*100)+'%';
+  document.getElementById('progTxt').textContent = `${answered} / ${questions.length}`;
+}
+
+function startTimer(seconds) {
+  const display = document.getElementById('timerDisplay');
+  timerInterval = setInterval(() => {
+    const m = Math.floor(seconds/60), s = seconds%60;
+    display.textContent = `⏱ ${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+    if(seconds <= 0) { clearInterval(timerInterval); submitExam(); }
+    seconds--;
+  }, 1000);
+}
+
+function submitExam() {
+  clearInterval(timerInterval);
+  let total = 0;
+  const bySubj = {physics:0,chemistry:0,biology:0,english:0};
+  const subjectTotal = {physics:25,chemistry:25,biology:25,english:25};
+
+  questions.forEach((q,i) => {
+    const sel = document.querySelector(`input[name="q${i}"]:checked`);
+    const chosen = sel ? parseInt(sel.value) : -1;
+    const correct = q.a;
+    const expEl = document.getElementById(`exp-${i}`);
+    const letters = ['A','B','C','D'];
+
+    document.querySelectorAll(`input[name="q${i}"]`).forEach(inp => inp.disabled = true);
+
+    const correctLabel = document.getElementById(`opt-${i}-${correct}`);
+    if(correctLabel) correctLabel.classList.add('opt-correct');
+
+    if(chosen === correct) {
+      total++; bySubj[q.s]++;
+      expEl.className = 'q-explanation exp-correct';
+      expEl.innerHTML = `✅ Correct! <strong>${letters[correct]}. ${q.o[correct]}</strong> is the right answer.`;
+    } else {
+      if(chosen >= 0) {
+        const wrongLabel = document.getElementById(`opt-${i}-${chosen}`);
+        if(wrongLabel) wrongLabel.classList.add('opt-wrong');
+      }
+      expEl.className = 'q-explanation exp-wrong';
+      expEl.innerHTML = `❌ ${chosen < 0 ? 'Not attempted.' : `You chose <strong>${letters[chosen]}. ${q.o[chosen]}</strong>.`} Correct answer: <strong>${letters[correct]}. ${q.o[correct]}</strong>`;
+    }
+    expEl.style.display = 'block';
+  });
+
+  document.getElementById('exam').style.display = 'none';
+  showResult(total, bySubj);
+}
+
+function showResult(total, bySubj) {
+  const resultEl = document.getElementById('result');
+  resultEl.style.display = 'block';
+  window.scrollTo(0,0);
+
+  document.getElementById('scoreBig').textContent = total;
+  const pct = total;
+  const ring = document.getElementById('scoreRing');
+  let fillColor = total >= 70 ? '#22c55e' : total >= 50 ? '#f7971e' : '#ef4444';
+  ring.style.setProperty('--fill-color', fillColor);
+  ring.style.setProperty('--pct', `${pct}%`);
+
+  let grade, title, msg;
+  if(total>=90){grade='A+';title='Outstanding! 🏆';msg='Excellent performance! You are fully ready for QUEST 2026.';}
+  else if(total>=80){grade='A';title='Excellent! 🎉';msg='Great work! With minor revision you will ace QUEST 2026.';}
+  else if(total>=70){grade='B';title='Good Performance 👍';msg='You are on track. Focus on weak areas to secure admission.';}
+  else if(total>=60){grade='C';title='Average 📚';msg='You need more practice. Target weak subjects immediately.';}
+  else if(total>=50){grade='D';title='Below Average ⚠️';msg='Serious revision needed. Focus on Chemistry and Biology first.';}
+  else{grade='F';title='Needs Improvement 🔴';msg='Intensive revision required across all subjects. Do not give up!';}
+
+  const badge = document.getElementById('gradeBadge');
+  badge.textContent = `Grade: ${grade}`;
+  badge.style.background = fillColor+'33';
+  badge.style.color = fillColor;
+  badge.style.border = `1px solid ${fillColor}55`;
+
+  document.getElementById('resultTitle').textContent = title;
+  document.getElementById('resultMsg').textContent = msg;
+
+  const grid = document.getElementById('subjGrid');
+  grid.innerHTML = '';
+  ['physics','chemistry','biology','english'].forEach(s => {
+    const sc = bySubj[s];
+    const pct = Math.round(sc/25*100);
+    const cfg = subjectConfig[s];
+    grid.innerHTML += `
+      <div class="subj-card sc-${s}">
+        <div class="sc-subj">${cfg.icon} ${cfg.label}</div>
+        <div class="sc-score">${sc}/25</div>
+        <div style="font-size:0.75rem;color:var(--muted);margin-top:0.2rem">${pct}%</div>
+        <div class="sc-bar-bg"><div class="sc-bar bar-${s}" style="width:${pct}%"></div></div>
+      </div>`;
+  });
+}
+
+function retryExam() {
+  document.getElementById('result').style.display = 'none';
+  document.getElementById('exam').style.display = 'none';
+  document.getElementById('questionsContainer').innerHTML = '';
+  document.getElementById('cover').style.display = 'flex';
+  window.scrollTo(0,0);
+}
+</script>
+</body>
+</html>
